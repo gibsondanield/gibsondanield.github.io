@@ -88,16 +88,19 @@ function load_menu() {
 
     const count_configs = [
         ["color-count", "water-color-count", 5],
-        ["bottle-count", "water-bottle-count", 0],
+        ["bottle-count", "water-bottle-count", 20],
         ["empty-count", "water-empty-count", 2],
         ["subdivisions", "water-subdivisions", 4],
     ]
     for (const [id, key, fallback] of count_configs) {
         const config = document.getElementById(id)
-        config.value = parseInt(localStorage.getItem(key)) || fallback
+        // 0 is a valid value for bottle-count (auto), so test for NaN, not falsy
+        const allow_zero = id == "bottle-count"
+        const parse = v => { const n = parseInt(v); return isNaN(n) || (n == 0 && !allow_zero) ? fallback : n }
+        config.value = parse(localStorage.getItem(key))
         config.addEventListener(
             "input",
-            () => {localStorage.setItem(key, parseInt(config.value) || fallback)}
+            () => {localStorage.setItem(key, parse(config.value))}
         );
     }
 

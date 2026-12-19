@@ -25,8 +25,10 @@ function get_empty_count() {
 // Filled bottles at start. Each starts as one full single-color bottle
 // before shuffling, so every color's total volume is always a whole number
 // of bottles. Colors cycle when there are more filled bottles than colors.
+const DEFAULT_BOTTLE_COUNT = 20 // total bottles; 0 in the menu means auto
 function get_fill_count() {
-    const total = parseInt(localStorage.getItem("water-bottle-count"))
+    const stored = parseInt(localStorage.getItem("water-bottle-count"))
+    const total = isNaN(stored) ? DEFAULT_BOTTLE_COUNT : stored
     if (total > 0) {
         return Math.max(total - get_empty_count(), get_color_count())
     }
