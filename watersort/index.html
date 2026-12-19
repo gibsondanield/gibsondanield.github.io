@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+
+  my autosort version of the common water sorting puzzle game
+  Based on "watersort" by Gedas-S (https://github.com/Gedas-S/watersort).
+  Modified 2026 by Daniel D Gibson: autosort, configurable subdivisions,
+  level generation and UI changes, touch polish.
+  Copyright (C) the original authors and Daniel D Gibson.
+ *
+  This program is free software: you can redistribute it and/or modify it
+  under the terms of the GNU Affero General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or (at your
+  option) any later version. It is distributed WITHOUT ANY WARRANTY; see the
+  GNU AGPL (LICENSE) for details.
+  Corresponding source: https://github.com/gibsondanield/gibsondanield.github.io/tree/main/watersort
+ 
+-->
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>my autosort version of the common water sorting puzzle game</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+        <link rel="stylesheet" href="style.css"/>
+        <link rel="stylesheet" href="unicorn.css"/>
+        <script src="colors.js"></script>
+        <script src="feedback.js"></script>
+        <script src="game.js"></script>
+        <script src="levelgen.js"></script>
+        <script src="random.js"></script>
+        <script src="sort.js"></script>
+        <script src="state.js"></script>
+        <script src="toolbar.js"></script>
+        <script src="water.js"></script>
+    </head>
+    <body>
+        <div id="messages" class="title">&nbsp;</div>
+        <div id="level-no"></div>
+        <div id="toolbar">
+            <div id="sort-button">&#8645;</div>
+            <div id="undo-button">&#10554;</div>
+            <div id="reset-button">&#8634;</div>
+            <a href="menu.html"><div id="menu-button">&#8801;</div></a>
+        </div>
+        <div id="game-container">
+            <div id="game"></div>
+        </div>
+        <script>start_game()</script>
+    </body>
+</html>

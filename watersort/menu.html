@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!--
+
+  my autosort version of the common water sorting puzzle game
+  Based on "watersort" by Gedas-S (https://github.com/Gedas-S/watersort).
+  Modified 2026 by Daniel D Gibson: autosort, configurable subdivisions,
+  level generation and UI changes, touch polish.
+  Copyright (C) the original authors and Daniel D Gibson.
+ *
+  This program is free software: you can redistribute it and/or modify it
+  under the terms of the GNU Affero General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or (at your
+  option) any later version. It is distributed WITHOUT ANY WARRANTY; see the
+  GNU AGPL (LICENSE) for details.
+  Corresponding source: https://github.com/gibsondanield/gibsondanield.github.io/tree/main/watersort
+ 
+-->
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>my autosort version of the common water sorting puzzle game</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+        <link rel="stylesheet" href="style.css"/>
+        <script src="menu.js"></script>
+    </head>
+    <body>
+        <div class="title">Menu</div>
+        <div id="toolbar">
+            <a href="index.html">
+                <div id="close-button">&#10006;</div>
+            </a>
+        </div>
+        <div id="menu" class="title">
+            <div>Dark mode: <input type="checkbox" id="dark"></div>
+            <div>Rainbow unicorns: <input type="checkbox" id="rainbow"></div>
+            <div>Tiny mode: <input type="checkbox" id="small"><input type="checkbox" id="tiny"></div>
+            <div>Level generation: <select name="gen" id="gen">
+                <option value="true">Old</option>
+                <option value="false">New</option>
+                <option value="beta">Beta</option>
+            </select></div>
+            <div>Animation: <input type="checkbox" id="transitions"></div>
+            <div>Slow animation: <input type="checkbox" id="slow"></div>
+            <div>Uniqorns: <input type="checkbox" id="uniqorn"></div>
+            <div>Instant new level: <input type="checkbox" id="instant-new-level"></div>
+            <div>Colors: <input type="number" id="color-count" min="2" max="22"></div>
+            <div>Bottles (0 = auto): <input type="number" id="bottle-count" min="0" max="60"></div>
+            <div>Empty bottles: <input type="number" id="empty-count" min="1" max="10"></div>
+            <div>Bottle subdivisions: <input type="number" id="subdivisions" min="1" max="40"></div>
+            <div>Rows (y) by: <select id="sort-y">
+                <option value="emptiness">Emptiness</option>
+                <option value="entropy">Entropy</option>
+                <option value="topcolor">Top color</option>
+                <option value="toprun">Top run</option>
+                <option value="none">None</option>
+            </select></div>
+            <div>Columns (x) by: <select id="sort-x">
+                <option value="emptiness">Emptiness</option>
+                <option value="entropy">Entropy</option>
+                <option value="topcolor">Top color</option>
+                <option value="toprun">Top run</option>
+                <option value="none">None</option>
+            </select></div>
+            <div>Current level: <input type="number" id="level"></div>
+            <div><a href="https://github.com/gibsondanield/gibsondanield.github.io/tree/main/watersort">source code (this version, AGPL-3.0)</a></div>
+            <div><a href="https://github.com/Gedas-S/watersort">original project by Gedas-S</a></div>
+            <div><a href="LICENSE">license (GNU AGPL v3)</a></div>
+        </div>
+        <script>load_menu()</script>
+    </body>
+</html>
